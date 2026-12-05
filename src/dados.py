@@ -15,6 +15,17 @@ ARQUIVOS = ['GTSRB-Training_fixed.zip', 'GTSRB_Final_Test_Images.zip', 'GTSRB_Fi
 ARQUIVO_NPZ = os.path.join(PASTA, 'placas_amostra.npz')  # amostra usada no trabalho
 N_TREINO = 200  # fotos de cada placa no treino
 N_TESTE = 50    # fotos de cada placa no teste
+NOMES = [
+    'Vel. máx. 20', 'Vel. máx. 30', 'Vel. máx. 50', 'Vel. máx. 60', 'Vel. máx. 70',
+    'Vel. máx. 80', 'Fim vel. máx. 80', 'Vel. máx. 100', 'Vel. máx. 120', 'Proibido ultrapassar',
+    'Proib. ultrapassar caminhões', 'Preferência no cruzamento', 'Via preferencial', 'Dê a preferência', 'PARE',
+    'Proibido veículos', 'Proibido caminhões', 'Sentido proibido', 'Atenção', 'Curva à esquerda',
+    'Curva à direita', 'Curva dupla', 'Pista irregular', 'Pista escorregadia', 'Estreitamento à direita',
+    'Obras', 'Semáforo', 'Pedestres', 'Crianças', 'Ciclistas',
+    'Gelo/neve', 'Animais', 'Fim das restrições', 'Vire à direita', 'Vire à esquerda',
+    'Siga em frente', 'Em frente ou direita', 'Em frente ou esquerda', 'Mantenha à direita', 'Mantenha à esquerda',
+    'Rotatória', 'Fim proib. ultrapassar', 'Fim proib. ultrap. caminhões',
+]
 
 def baixar():
     """Baixa e descompacta a base GTSRB (só na primeira vez)."""
