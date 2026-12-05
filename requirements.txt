@@ -2,4 +2,4 @@ numpy
 matplotlib
 scikit-learn
 pillow
-tensorflow
+scikit-image
