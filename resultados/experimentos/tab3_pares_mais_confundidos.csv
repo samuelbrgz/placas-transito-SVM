@@ -1,0 +1,11 @@
+real,previsto,erros,pct_da_placa_real
+41: Fim proib. ultrapassar,3: Vel. máx. 60,18,0.36
+32: Fim das restrições,3: Vel. máx. 60,17,0.34
+0: Vel. máx. 20,1: Vel. máx. 30,16,0.32
+27: Pedestres,25: Obras,14,0.28
+27: Pedestres,22: Pista irregular,12,0.24
+24: Estreitamento à direita,18: Atenção,12,0.24
+22: Pista irregular,23: Pista escorregadia,10,0.2
+30: Gelo/neve,11: Preferência no cruzamento,10,0.2
+28: Crianças,29: Ciclistas,9,0.18
+24: Estreitamento à direita,26: Semáforo,9,0.18

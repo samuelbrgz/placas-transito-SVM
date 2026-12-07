@@ -1,0 +1,47 @@
+{
+  "data": "06/12/2026 20:32",
+  "n_treino": 8330,
+  "n_teste": 2150,
+  "n_classes": 43,
+  "python": "3.12.10",
+  "sklearn": "1.9.1",
+  "sistema": "Windows",
+  "tempo_total_min": 44.8333555261294,
+  "modo": "completo",
+  "semente": 42,
+  "grades": {
+    "Linear": {
+      "svm__C": [
+        "0.01",
+        "0.1",
+        "1"
+      ]
+    },
+    "RBF": {
+      "svm__C": [
+        "1",
+        "10",
+        "100"
+      ],
+      "svm__gamma": [
+        "scale"
+      ]
+    }
+  },
+  "niveis_escuro": [
+    1.0,
+    0.7,
+    0.5,
+    0.3,
+    0.15,
+    0.08
+  ],
+  "niveis_borrao": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ]
+}

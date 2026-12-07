@@ -1,0 +1,100 @@
+Execução: 06/12/2026 20:32 | modo completo | semente 42
+Python 3.12.10 | scikit-learn 1.9.1 | Windows-11-10.0.26300-SP0
+Treino: (8330, 32, 32, 3) | Teste: (2150, 32, 32, 3) | placas: 43
+
+Extraindo características...
+  Pixels    :  3072 números por foto (0.3s)
+  HOG       :   324 números por foto (9.1s)
+  HOG + cor :   372 números por foto (13.1s)
+Validação cruzada agrupada por sequência: 885 placas físicas distintas no treino
+
+==============================================================================
+EXPERIMENTO 1/2 - Kernel (linear x RBF) x Representação (pixels x HOG x HOG+cor)
+==============================================================================
+
+> Pixels | kernel Linear | 3072 números por foto
+  parâmetros: C=0.1
+  validação cruzada (3 dobras): 0.5717 ± 0.0081
+     {'svm__C': 0.01} -> 0.5643
+     {'svm__C': 0.1} -> 0.5717
+     {'svm__C': 1} -> 0.5702
+  TESTE: acurácia=0.6614 | F1-macro=0.6605 | vetores de suporte=4934 | treino=55.2s | predição=10.68 ms/foto
+
+> Pixels | kernel RBF | 3072 números por foto
+  parâmetros: C=100, gamma=scale
+  validação cruzada (3 dobras): 0.4659 ± 0.0116
+     {'svm__C': 1, 'svm__gamma': 'scale'} -> 0.3659
+     {'svm__C': 10, 'svm__gamma': 'scale'} -> 0.4516
+     {'svm__C': 100, 'svm__gamma': 'scale'} -> 0.4659
+  TESTE: acurácia=0.5763 | F1-macro=0.5726 | vetores de suporte=6578 | treino=95.6s | predição=18.30 ms/foto
+
+> HOG | kernel Linear | 324 números por foto
+  parâmetros: C=0.01
+  validação cruzada (3 dobras): 0.7396 ± 0.0190
+     {'svm__C': 0.01} -> 0.7396
+     {'svm__C': 0.1} -> 0.7322
+     {'svm__C': 1} -> 0.7314
+  TESTE: acurácia=0.7670 | F1-macro=0.7688 | vetores de suporte=5730 | treino=2.7s | predição=1.52 ms/foto
+
+> HOG | kernel RBF | 324 números por foto
+  parâmetros: C=100, gamma=scale
+  validação cruzada (3 dobras): 0.7399 ± 0.0201
+     {'svm__C': 1, 'svm__gamma': 'scale'} -> 0.7368
+     {'svm__C': 10, 'svm__gamma': 'scale'} -> 0.7398
+     {'svm__C': 100, 'svm__gamma': 'scale'} -> 0.7399
+  TESTE: acurácia=0.7670 | F1-macro=0.7703 | vetores de suporte=6864 | treino=6.8s | predição=2.99 ms/foto
+
+> HOG + cor | kernel Linear | 372 números por foto
+  parâmetros: C=0.01
+  validação cruzada (3 dobras): 0.7180 ± 0.0330
+     {'svm__C': 0.01} -> 0.7180
+     {'svm__C': 0.1} -> 0.7114
+     {'svm__C': 1} -> 0.7113
+  TESTE: acurácia=0.7363 | F1-macro=0.7390 | vetores de suporte=5867 | treino=3.2s | predição=1.71 ms/foto
+
+> HOG + cor | kernel RBF | 372 números por foto
+  parâmetros: C=1, gamma=scale
+  validação cruzada (3 dobras): 0.6969 ± 0.0287
+     {'svm__C': 1, 'svm__gamma': 'scale'} -> 0.6969
+     {'svm__C': 10, 'svm__gamma': 'scale'} -> 0.6967
+     {'svm__C': 100, 'svm__gamma': 'scale'} -> 0.6967
+  TESTE: acurácia=0.7340 | F1-macro=0.7374 | vetores de suporte=7067 | treino=9.6s | predição=3.75 ms/foto
+
+==============================================================================
+EXPERIMENTO 3 - Robustez: fotos de teste escurecidas e borradas
+(modelos treinados só com fotos normais)
+==============================================================================
+  Escuro           nível 1.0      : Pixels/Linear=0.661 | Pixels/RBF=0.576 | HOG/Linear=0.767 | HOG/RBF=0.767 | HOG + cor/Linear=0.736 | HOG + cor/RBF=0.734
+  Escuro           nível 0.7      : Pixels/Linear=0.641 | Pixels/RBF=0.543 | HOG/Linear=0.762 | HOG/RBF=0.767 | HOG + cor/Linear=0.727 | HOG + cor/RBF=0.712
+  Escuro           nível 0.5      : Pixels/Linear=0.577 | Pixels/RBF=0.478 | HOG/Linear=0.760 | HOG/RBF=0.767 | HOG + cor/Linear=0.711 | HOG + cor/RBF=0.726
+  Escuro           nível 0.3      : Pixels/Linear=0.447 | Pixels/RBF=0.317 | HOG/Linear=0.755 | HOG/RBF=0.760 | HOG + cor/Linear=0.670 | HOG + cor/RBF=0.693
+  Escuro           nível 0.15     : Pixels/Linear=0.227 | Pixels/RBF=0.173 | HOG/Linear=0.750 | HOG/RBF=0.754 | HOG + cor/Linear=0.631 | HOG + cor/RBF=0.626
+  Escuro           nível 0.08     : Pixels/Linear=0.091 | Pixels/RBF=0.054 | HOG/Linear=0.691 | HOG/RBF=0.696 | HOG + cor/Linear=0.588 | HOG + cor/RBF=0.531
+  Borrado          nível 0.5      : Pixels/Linear=0.649 | Pixels/RBF=0.567 | HOG/Linear=0.759 | HOG/RBF=0.758 | HOG + cor/Linear=0.732 | HOG + cor/RBF=0.727
+  Borrado          nível 1.0      : Pixels/Linear=0.598 | Pixels/RBF=0.516 | HOG/Linear=0.626 | HOG/RBF=0.625 | HOG + cor/Linear=0.626 | HOG + cor/RBF=0.613
+  Borrado          nível 1.5      : Pixels/Linear=0.507 | Pixels/RBF=0.434 | HOG/Linear=0.427 | HOG/RBF=0.427 | HOG + cor/Linear=0.427 | HOG + cor/RBF=0.435
+  Borrado          nível 2.0      : Pixels/Linear=0.396 | Pixels/RBF=0.352 | HOG/Linear=0.293 | HOG/RBF=0.294 | HOG + cor/Linear=0.296 | HOG + cor/RBF=0.291
+  Borrado          nível 3.0      : Pixels/Linear=0.229 | Pixels/RBF=0.222 | HOG/Linear=0.147 | HOG/RBF=0.140 | HOG + cor/Linear=0.139 | HOG + cor/RBF=0.129
+  Escuro + borrado nível 0.3 / 1.0: Pixels/Linear=0.359 | Pixels/RBF=0.267 | HOG/Linear=0.615 | HOG/RBF=0.611 | HOG + cor/Linear=0.549 | HOG + cor/RBF=0.543
+
+Melhor modelo: HOG + kernel RBF
+  10 pares mais confundidos (real -> previsto):
+    41: Fim proib. ultrapassar          -> 3: Vel. máx. 60                      18 erros (36%)
+    32: Fim das restrições              -> 3: Vel. máx. 60                      17 erros (34%)
+    0: Vel. máx. 20                     -> 1: Vel. máx. 30                      16 erros (32%)
+    27: Pedestres                       -> 25: Obras                            14 erros (28%)
+    27: Pedestres                       -> 22: Pista irregular                  12 erros (24%)
+    24: Estreitamento à direita         -> 18: Atenção                          12 erros (24%)
+    22: Pista irregular                 -> 23: Pista escorregadia               10 erros (20%)
+    30: Gelo/neve                       -> 11: Preferência no cruzamento        10 erros (20%)
+    28: Crianças                        -> 29: Ciclistas                         9 erros (18%)
+    24: Estreitamento à direita         -> 26: Semáforo                          9 erros (18%)
+  5 placas com menor F1:
+    5: Vel. máx. 80                          F1=0.459
+    3: Vel. máx. 60                          F1=0.461
+    27: Pedestres                            F1=0.500
+    30: Gelo/neve                            F1=0.510
+    1: Vel. máx. 30                          F1=0.528
+
+Tempo total: 44.8 min
+Saídas em: C:\Users\paull\Downloads\placas-transito-SVM\resultados\experimentos

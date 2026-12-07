@@ -3,3 +3,5 @@ matplotlib
 scikit-learn
 pillow
 scikit-image
+pandas
+joblib
